@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑风影院_黑风影院在线放映与观影指南_黑风影院品牌官方站</title>
+<meta name="description" content="黑风影院品牌官方网站，介绍黑风影院在线放映厅、影单策划、会员权益与观影指南，提供清晰的选片支持与放映体验。">
+<meta name="keywords" content="黑风影院,在线放映,观影指南,影单">
+<meta name="theme-color" content="#131a2b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "黑风影院",
+  "alternateName": "黑风影院在线放映",
+  "url": "https://www.heifeng-cinema.example",
+  "description": "黑风影院是一个以精选影单与在线放映为核心的观影品牌，提供放映厅、影单策划与会员服务。",
+  "slogan": "把夜晚留给好电影",
+  "foundingDate": "2016-08-12",
+  "areaServed": "中国大陆",
+  "sameAs": [
+    "https://weibo.com/heifengcinema",
+    "https://www.douban.com/people/heifengcinema"
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#131a2b;
+  --ink-soft:#243049;
+  --brand:#1f6feb;
+  --brand-deep:#0b3f9e;
+  --accent:#e2543f;
+  --accent-soft:#fdeeea;
+  --paper:#f4f6fb;
+  --card:#ffffff;
+  --line:#dfe5f0;
+  --text:#26303f;
+  --muted:#5d6b80;
+  --radius:16px;
+  --shadow:0 12px 30px rgba(19,26,43,.10);
+  --shadow-sm:0 4px 14px rgba(19,26,43,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.3;color:var(--ink);margin:0 0 .6em;}
+p{margin:0 0 1em;}
+.container{width:min(1160px,92vw);margin:0 auto;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* ===== 顶部导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(19,26,43,.96);
+  backdrop-filter:blur(8px);
+  color:#eaf0ff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;min-height:66px;}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.06em;color:#fff;
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(226,84,63,.25);}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:transparent;border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:10px;padding:.45rem .7rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:active{background:rgba(255,255,255,.12);}
+.nav-menu{display:flex;gap:.35rem;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap;}
+.nav-menu a{
+  display:block;padding:.4rem .7rem;border-radius:999px;color:#cfdaf0;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;}
+.nav-menu a.active{background:var(--brand);color:#fff;}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#0b1220 0%,#152448 52%,#1c3f74 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(720px 320px at 82% 18%,rgba(31,111,235,.45),transparent 65%),
+             radial-gradient(520px 260px at 12% 88%,rgba(226,84,63,.28),transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem;}
+.hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.22em;color:#9dbdf5;border:1px solid rgba(157,189,245,.45);padding:.25rem .7rem;border-radius:999px;margin-bottom:1.1rem;}
+.hero h1{font-size:clamp(1.8rem,4.2vw,3rem);color:#fff;margin-bottom:.7rem;}
+.hero h1 span{color:#ffd9a0;}
+.hero p.lead{color:#c9d7ef;font-size:1.05rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.7rem 1.35rem;border-radius:999px;border:1px solid transparent;
+  font-size:.97rem;font-weight:600;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(226,84,63,.35);}
+.btn-primary:hover{background:#cd4632;}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf0ff;border-color:rgba(255,255,255,.35);}
+.btn-ghost:hover{background:rgba(255,255,255,.18);}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;}
+.hero-stats div span{font-size:.85rem;color:#9dbdf5;}
+.hero-poster{
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.16);background:#0d1526;
+}
+.hero-poster figcaption{
+  padding:.8rem 1rem;font-size:.86rem;color:#b9c8e2;background:rgba(255,255,255,.05);
+}
+
+/* ===== 通用区块 ===== */
+section{padding:3.6rem 0;}
+section.alt{background:#fff;}
+.sec-head{max-width:44rem;margin-bottom:2rem;}
+.sec-head .kicker{
+  font-size:.8rem;letter-spacing:.2em;color:var(--brand);font-weight:700;text-transform:uppercase;
+  display:block;margin-bottom:.5rem;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);}
+.sec-head p{color:var(--muted);margin:0;}
+
+/* ===== 品牌简介 ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+.about-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.about-figure figcaption{padding:.7rem 1rem;font-size:.85rem;color:var(--muted);background:#fff;}
+.pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none;}
+.pill-row li{background:var(--accent-soft);color:#a8382a;font-size:.85rem;padding:.3rem .8rem;border-radius:999px;font-weight:600;}
+
+/* ===== 放映厅卡片 ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.8rem;}
+.filter-bar .tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.4rem 1rem;font-size:.9rem;cursor:pointer;transition:all .18s;
+}
+.filter-bar .tag:hover{border-color:var(--brand);color:var(--brand-deep);}
+.filter-bar .tag.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.search-box{position:relative;margin-left:auto;flex:0 1 260px;min-width:180px;}
+.search-box input{
+  width:100%;padding:.55rem .9rem .55rem 2.1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;background:#fff;color:var(--text);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.18);}
+.search-box::before{content:"🔍";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.65;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem;}
+.movie-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.movie-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.movie-card .cover{aspect-ratio:16/10;overflow:hidden;background:#dbe3f0;}
+.movie-card .cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.movie-card:hover .cover img{transform:scale(1.05);}
+.movie-card .body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.movie-card h3{font-size:1.06rem;margin-bottom:.35rem;}
+.movie-card p{font-size:.9rem;color:var(--muted);margin-bottom:.9rem;flex:1;}
+.card-meta{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:var(--muted);margin-bottom:.8rem;flex-wrap:wrap;}
+.card-meta .badge{background:#eef3fd;color:var(--brand-deep);border-radius:6px;padding:.1rem .5rem;font-weight:600;}
+.card-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);background:#fff;
+  color:var(--muted);border-radius:999px;padding:.32rem .75rem;font-size:.83rem;cursor:pointer;
+  transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.icon-btn.liked{background:var(--accent-soft);color:#b23a28;border-color:#f3c2b9;}
+.icon-btn.saved{background:#eaf3ff;color:var(--brand-deep);border-color:#b9d3f8;}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line);}
+
+/* ===== 影单专题 ===== */
+.playlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;}
+.playlist-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:var(--shadow-sm);position:relative;transition:border-color .2s,transform .2s;
+}
+.playlist-item:hover{border-color:#b9d3f8;transform:translateY(-3px);}
+.playlist-item .num{
+  font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--brand);margin-bottom:.5rem;display:block;
+}
+.playlist-item h3{font-size:1.1rem;}
+.playlist-item ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem;}
+.playlist-item li{margin-bottom:.25rem;}
+
+/* ===== 会员权益 ===== */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;}
+.plan{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+  display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;
+}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.plan.featured{border:2px solid var(--brand);position:relative;}
+.plan.featured::before{
+  content:"推荐";position:absolute;top:-12px;right:16px;background:var(--brand);color:#fff;
+  font-size:.75rem;padding:.15rem .7rem;border-radius:999px;font-weight:700;
+}
+.plan h3{font-size:1.15rem;margin-bottom:.2rem;}
+.plan .price{font-size:1.9rem;font-weight:800;color:var(--brand-deep);margin:.4rem 0 .8rem;}
+.plan .price small{font-size:.8rem;font-weight:500;color:var(--muted);}
+.plan ul{list-style:none;padding:0;margin:0 0 1.2rem;flex:1;}
+.plan li{font-size:.9rem;color:var(--muted);padding-left:1.2rem;position:relative;margin-bottom:.45rem;}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700;}
+.plan .btn{width:100%;}
+
+/* ===== 观影指南 FAQ ===== */
+.faq-list{max-width:820px;margin:0 auto;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7f9fe;}
+.faq-q .chev{transition:transform .25s;color:var(--brand);font-size:.9rem;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--muted);font-size:.94rem;}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1rem;}
+
+/* ===== 资讯 ===== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+.news-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.news-card time{font-size:.8rem;color:var(--brand);font-weight:600;letter-spacing:.06em;}
+.news-card h3{font-size:1.05rem;margin:.4rem 0 .5rem;}
+.news-card p{font-size:.9rem;color:var(--muted);margin:0;}
+.news-card .more{display:inline-block;margin-top:.8rem;font-size:.86rem;font-weight:600;color:var(--brand-deep);}
+
+/* ===== 互动条 ===== */
+.action-band{background:var(--ink);color:#e6eefc;border-radius:22px;padding:2.2rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow);}
+.action-band h2{color:#fff;font-size:1.35rem;margin:0 0 .3rem;}
+.action-band p{margin:0;color:#a9bcdb;font-size:.94rem;}
+.action-btns{display:flex;flex-wrap:wrap;gap:.7rem;}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 页脚 ===== */
+.site-footer{background:#0d1421;color:#a9b8d2;padding:3rem 0 1.6rem;font-size:.92rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.45rem;}
+.site-footer a{color:#a9b8d2;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#7d8ea9;}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(31,111,235,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+
+/* ===== 弹窗 ===== */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(13,20,33,.6);display:none;align-items:center;justify-content:center;
+  z-index:100;padding:1.2rem;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;box-shadow:0 30px 70px rgba(0,0,0,.35);
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{margin-bottom:.6rem;}
+.modal p{font-size:.92rem;color:var(--muted);}
+.modal .modal-close{float:right;border:0;background:#f0f3fa;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--muted);}
+.modal .modal-close:hover{background:#e2e8f5;color:var(--ink);}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem;}
+  .hero-poster{max-width:560px;}
+  .about-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:15.5px;}
+  .nav-toggle{display:inline-block;}
+  .nav-menu{
+    display:none;position:absolute;top:66px;left:0;right:0;background:#131a2b;
+    flex-direction:column;padding:.6rem 1rem 1rem;gap:.2rem;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .nav-menu.open{display:flex;}
+  .nav-menu a{padding:.6rem .8rem;border-radius:10px;}
+  section{padding:2.6rem 0;}
+  .hero-stats{gap:1.1rem;}
+  .search-box{margin-left:0;flex:1 1 100%;}
+  .action-band{padding:1.6rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .to-top{right:14px;bottom:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="黑风影院首页"><span class="dot" aria-hidden="true"></span>黑风影院</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#screens">放映厅</a></li>
+        <li><a href="#playlists">影单策划</a></li>
+        <li><a href="#plans">会员权益</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">品牌动态</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">SINCE 2016 · 精选放映品牌</span>
+        <h1 id="hero-title">黑风影院，把夜晚留给<span>好电影</span></h1>
+        <p class="lead">黑风影院以“少而准”的选片方式组织每一次放映：从经典修复到作者新作，从午夜专场到家庭同看，用稳定的片源、克制的界面和清楚的观影指南，陪伴每一次安静的观看。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#screens">进入放映厅</a>
+          <a class="btn btn-ghost" href="#playlists">查看本周影单</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,280+</strong><span>累计策划场次</span></div>
+          <div><strong>9.2</strong><span>观众综合评分</span></div>
+          <div><strong>46</strong><span>合作放映空间</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="黑风影院放映厅内柔和的银幕光与整齐的座椅" width="900" height="560" fetchpriority="high">
+        <figcaption>黑风影院主放映厅 · 银幕前的安静时刻</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 品牌介绍 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="sec-head">
+            <span class="kicker">品牌介绍</span>
+            <h2 id="about-title">黑风影院，一个认真对待观影的品牌</h2>
+          </div>
+          <p>黑风影院创立于2016年，最早是一间只有四十八个座位的小放映厅。十年间，黑风影院没有急着扩张，而是把精力放在两件事上：一是把片子选对，二是把观看这件事做得更舒服。今天的黑风影院依然坚持人工策展，每一场放映都由策展人写下一段导览文字，让观众在坐下之前就知道自己将要看到什么。</p>
+          <p>黑风影院的片单以剧情长片为核心，兼顾纪录、动画与实验影像。我们相信观看是一种需要被照顾的状态，因此放映厅在灯光、音量和座椅间距上都做了反复调整；线上放映则提供清晰的章节索引与字幕说明，方便观众按自己的节奏进入故事。</p>
+          <p>对黑风影院来说，品牌不是一句口号，而是每一次放映结束时观众愿意多坐一会儿的那几分钟。我们把这段沉默当作最好的评价。</p>
+          <ul class="pill-row">
+            <li>人工策展</li>
+            <li>经典修复</li>
+            <li>作者电影</li>
+            <li>家庭同看</li>
+            <li>午夜专场</li>
+          </ul>
+        </div>
+        <figure class="about-figure">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=880&q=70" alt="黑风影院放映前的影厅走廊与暖色壁灯" width="880" height="580" loading="lazy">
+          <figcaption>黑风影院影厅走廊 · 放映前十五分钟</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 放映厅 -->
+  <section id="screens" class="alt" aria-labelledby="screens-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">放映厅</span>
+        <h2 id="screens-title">正在放映的黑风影院片单</h2>
+        <p>按类型筛选，或直接搜索片名与合作导演。每张卡片都可以点赞与收藏，状态会即时保存在当前页面。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="影片筛选">
+        <button class="tag active" data-filter="all">全部</button>
+        <button class="tag" data-filter="剧情">剧情</button>
+        <button class="tag" data-filter="纪录">纪录</button>
+        <button class="tag" data-filter="动画">动画</button>
+        <button class="tag" data-filter="修复">经典修复</button>
+        <div class="search-box">
+          <label class="sr-only" for="movieSearch">搜索影片</label>
+          <input id="movieSearch" type="search" placeholder="搜索片名或导演" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="card-grid" id="movieGrid">
+        <article class="movie-card" data-type="剧情">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=640&q=70" alt="黑风影院剧情片《长夜将尽》的放映现场" loading="lazy"></div>
+          <div class="body">
+            <h3>长夜将尽</h3>
+            <p>一座海边小城的最后一家录像厅，在关门前七天里迎回了三位久别的常客。黑风影院本季主推的剧情长片。</p>
+            <div class="card-meta"><span class="badge">剧情</span><span>118 分钟</span><span>导演 林知远</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">128</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="纪录">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=640&q=70" alt="黑风影院纪录片《手艺人》中工作台上的工具特写" loading="lazy"></div>
+          <div class="body">
+            <h3>手艺人</h3>
+            <p>跟拍三位在巷子里做了三十年手艺的人，记录他们如何与时间相处。适合安静观看的黑风影院纪录单元作品。</p>
+            <div class="card-meta"><span class="badge">纪录</span><span>96 分钟</span><span>导演 周予安</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">94</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="动画">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=640&q=70" alt="黑风影院动画片《云上邮差》的手绘风格画面" loading="lazy"></div>
+          <div class="body">
+            <h3>云上邮差</h3>
+            <p>手绘动画长片，讲述一名邮差在云层之间投递信件的故事。黑风影院家庭同看场次的开场作品。</p>
+            <div class="card-meta"><span class="badge">动画</span><span>84 分钟</span><span>导演 苏迟</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">216</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="修复">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=640&q=70" alt="黑风影院经典修复单元的老胶片放映机" loading="lazy"></div>
+          <div class="body">
+            <h3>旧城之光（4K 修复）</h3>
+            <p>1987 年的城市题材影片，经逐帧修复后重新回到银幕。黑风影院修复单元本轮的重点场次。</p>
+            <div class="card-meta"><span class="badge">经典修复</span><span>104 分钟</span><span>导演 何敬之</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">173</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="剧情">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=640&q=70" alt="黑风影院剧情片《第八个清晨》的窗外晨光场景" loading="lazy"></div>
+          <div class="body">
+            <h3>第八个清晨</h3>
+            <p>一位失眠的电台主播与一位夜班护士，在连续八个清晨里交谈。黑风影院午夜专场的常设影片。</p>
+            <div class="card-meta"><span class="badge">剧情</span><span>109 分钟</span><span>导演 程未</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">87</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-type="纪录">
+          <div class="cover"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=640&q=70" alt="黑风影院纪录单元《河流档案》中的河岸镜头" loading="lazy"></div>
+          <div class="body">
+            <h3>河流档案</h3>
+            <p>沿一条河流上溯，访问沿岸五个曾因水而兴的小镇。黑风影院纪录单元的自然与城市主题之作。</p>
+            <div class="card-meta"><span class="badge">纪录</span><span>112 分钟</span><span>导演 孟川</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">65</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的影片，换个关键词或切换筛选试试。</p>
+    </div>
+  </section>
+
+  <!-- 影单策划 -->
+  <section id="playlists" aria-labelledby="playlists-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">影单策划</span>
+        <h2 id="playlists-title">黑风影院本周影单</h2>
+        <p>每份影单都有明确的观看顺序与情绪线索，适合一次性看完，也适合拆成几个夜晚。</p>
+      </div>
+      <div class="playlist">
+        <article class="playlist-item">
+          <span class="num">PLAYLIST 01</span>
+          <h3>给夜晚的三部曲</h3>
+          <p>适合一个人、关掉主灯、从十点开始的连续观看。黑风影院建议按顺序播放，不要在中间插入手机时间。</p>
+          <ul>
+            <li>《第八个清晨》· 先看，进入情绪</li>
+            <li>《长夜将尽》· 中段，拉长呼吸</li>
+            <li>《旧城之光》· 收尾，留一点余温</li>
+          </ul>
+        </article>
+        <article class="playlist-item">
+          <span class="num">PLAYLIST 02</span>
+          <h3>可以一起看的家庭场</h3>
+          <p>为周末下午准备的黑风影院家庭影单，节奏舒缓、画面干净，适合与家人共享一个不被打断的下午。</p>
+          <ul>
+            <li>《云上邮差》· 开场，孩子先入戏</li>
+            <li>《手艺人》· 中段，慢下来</li>
+            <li>《河流档案》· 收尾，顺便聊聊家乡</li>
+          </ul>
+        </article>
+        <article class="playlist-item">
+          <span class="num">PLAYLIST 03</span>
+          <h3>修复单元的旧日重看</h3>
+          <p>黑风影院修复单元希望让老片以接近原本的样子回到观众面前：保留颗粒感，不做过度的锐化与调色。</p>
+          <ul>
+            <li>《旧城之光》4K 修复版</li>
+            <li>修复前后对比短片（映前十分钟）</li>
+            <li>策展人现场导览与问答</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员权益 -->
+  <section id="plans" class="alt" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">会员权益</span>
+        <h2 id="plans-title">黑风影院会员计划</h2>
+        <p>会员不是解锁更多内容，而是让观看更从容：优先选座、映后导览、以及一份每月寄出的纸质影单。</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>轻看卡</h3>
+          <div class="price">¥0<small> / 永久</small></div>
+          <ul>
+            <li>浏览黑风影院全部片单</li>
+            <li>参与公开场次选座</li>
+            <li>收藏与点赞记录同步</li>
+            <li>每月邮件影单一份</li>
+          </ul>
+          <button class="btn btn-ghost" data-modal="轻看卡已登记，我们会在下一次影单更新时通知你。">免费开通</button>
+        </div>
+        <div class="plan featured">
+          <h3>夜场会员</h3>
+          <div class="price">¥29<small> / 月</small></div>
+          <ul>
+            <li>轻看卡全部权益</li>
+            <li>午夜专场优先选座</li>
+            <li>映后导览录音回听</li>
+            <li>每月一份纸质影单</li>
+            <li>修复单元提前购资格</li>
+          </ul>
+          <button class="btn btn-primary" data-modal="夜场会员开通入口已准备，请留意站内确认提示。">开通夜场会员</button>
+        </div>
+        <div class="plan">
+          <h3>常驻观众</h3>
+          <div class="price">¥268<small> / 年</small></div>
+          <ul>
+            <li>夜场会员全部权益</li>
+            <li>年度策展人闭门分享</li>
+            <li>合作放映空间通行</li>
+            <li>黑风影院年鉴一册</li>
+          </ul>
+          <button class="btn btn-ghost" data-modal="常驻观众年卡名额有限，我们已记录你的意向。">申请年卡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观影指南 -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+        <span class="kicker">观影指南</span>
+        <h2 id="guide-title">第一次来黑风影院，常见问题</h2>
+        <p>关于选片、场次与观看方式的说明，点击问题即可展开。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">黑风影院的片单是怎么选出来的？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>黑风影院由三人策展小组负责选片，每部影片需经过两轮讨论：第一轮看影片本身的完成度与观看价值，第二轮看它放在当前影单里是否合适。我们更倾向于选那些看完之后还愿意坐一会儿的片子，而不是只追求热闹。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">线上放映与线下放映的场次一样吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>不完全一样。线下放映以黑风影院主厅与合作空间为主，场次固定；线上放映则提供更长的观看窗口，通常为上线后七天内可看。两边共用同一份策展说明，观众可以先在线上看片，再来线下参加映后交流。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">修复单元的影片适合入门观众吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>适合。黑风影院会在修复场次前安排十分钟的映前导览，介绍影片背景、修复过程与观看提示。即使没有看过老片，也能顺利进入故事。我们也建议第一次选择修复单元的观众提前十分钟到场。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">会员可以带朋友一起观影吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>夜场会员每月有两次携伴名额，常驻观众年卡则不限次数但需提前预约。携伴名额与常规选座共用座位池，建议在开场前一天完成预约，以免热门场次满座。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何获取黑风影院的最新影单？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>每周四晚，黑风影院会更新下一周的影单，并同步到站内“影单策划”栏目。注册用户可订阅邮件提醒，夜场会员与常驻观众还会收到一份纸质影单，方便贴在冰箱上。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">临时有事无法到场怎么办？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>开场前两小时可在站内取消并释放座位，费用原路退回；两小时内取消则记为一次已使用场次。若遇突发情况，可联系黑风影院客服说明，我们会根据实际情况处理。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品牌动态 -->
+  <section id="news" class="alt" aria-labelledby="news-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">品牌动态</span>
+        <h2 id="news-title">黑风影院近期资讯</h2>
+        <p>关于放映、修复与策展的最新消息，按时间倒序排列。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+          <h3>黑风影院完成第 46 家合作放映空间签约</h3>
+          <p>新空间位于城市西侧的老厂房改造区，保留原有砖墙与天窗，首场放映安排为修复单元《旧城之光》。</p>
+          <a class="more" href="#screens">查看相关场次 →</a>
+        </article>
+        <article class="news-card">
+          <time datetime="2026-11-19">2026 年 11 月 19 日</time>
+          <h3>《手艺人》加映两场，映后设手作体验</h3>
+          <p>因首轮场次提前满座，黑风影院决定加映两场，并在映后邀请片中手艺人进行二十分钟的现场分享。</p>
+          <a class="more" href="#playlists">查看影单 →</a>
+        </article>
+        <article class="news-card">
+          <time datetime="2026-11-06">2026 年 11 月 6 日</time>
+          <h3>修复单元公布下一阶段片目</h3>
+          <p>黑风影院修复单元将在冬季推出三部城市题材老片，均采用逐帧修复并保留原始颗粒，不做过度的颜色重塑。</p>
+          <a class="more" href="#guide">了解修复说明 →</a>
+        </article>
+      </div>
+
+      <div class="action-band" style="margin-top:2.4rem;">
+        <div>
+          <h2>把这份影单分享给同看的人</h2>
+          <p>复制页面链接，或直接生成一段分享提示，发给那个总说“下次一起看”的朋友。</p>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-primary" id="copyBtn">复制链接</button>
+          <button class="btn btn-ghost" id="shareBtn">生成分享提示</button>
+          <button class="btn btn-ghost" id="reportBtn">意见反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>黑风影院</h3>
+      <p style="margin-bottom:.6rem;">把夜晚留给好电影。黑风影院以人工策展的方式组织放映，关注经典修复、作者电影与家庭同看。</p>
+      <p style="font-size:.84rem;color:#7d8ea9;">运营时间：周一至周日 14:00 – 次日 01:00</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#screens">放映厅</a></li>
+        <li><a href="#playlists">影单策划</a></li>
+        <li><a href="#plans">会员权益</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>观影支持</h3>
+      <ul>
+        <li><a href="#guide">常见问题</a></li>
+        <li><a href="#news">品牌动态</a></li>
+        <li><a href="#screens">影片搜索</a></li>
+        <li><a href="#top">回到顶部</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系黑风影院</h3>
+      <ul>
+        <li>邮箱：hello@heifeng-cinema.example</li>
+        <li>合作：partner@heifeng-cinema.example</li>
+        <li>地址：城市西侧老厂房放映区 3 号厅</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2016–2026 黑风影院 · 保留所有权利</span>
+    <span>黑风影院 · 在线放映与观影指南</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  // 弹窗
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    mask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('show')) closeModal(); });
+
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal('操作提示', btn.getAttribute('data-modal'));
+    });
+  });
+
+  // 卡片点赞 / 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var num = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? num + 1 : num - 1;
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在会员中心查看' : '已取消收藏');
+    });
+  });
+
+  // 影片筛选 + 搜索
+  var tags = document.querySelectorAll('.filter-bar .tag');
+  var cards = document.querySelectorAll('#movieGrid .movie-card');
+  var searchInput = document.getElementById('movieSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type');
+      var text = card.textContent.toLowerCase();
+      var okType = (currentFilter === 'all' || type === currentFilter);
+      var okText = (q === '' || text.indexOf(q) !== -1);
+      var show = okType && okText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.classList.remove('active'); });
+      tag.classList.add('active');
+      currentFilter = tag.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，去分享给同看的人吧');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var tmp = document.createElement('textarea');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，去分享给同看的人吧'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(tmp);
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    openModal('分享提示', '我正在看黑风影院的本周影单：三部适合夜晚连续观看的影片，附策展导览。链接已准备好，可以直接转发给同看的人。');
+  });
+
+  // 意见反馈
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('意见反馈', '感谢你愿意告诉黑风影院哪里可以更好。请把具体场次、片名与遇到的问题发送至 hello@heifeng-cinema.example，我们会在两个工作日内回复。');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 导航高亮
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.nav-menu a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var currentId = '';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos){ currentId = sec.id; }
+    });
+    navLinks.forEach(function(link){
+      var href = link.getAttribute('href').replace('#','');
+      link.classList.toggle('active', href === currentId);
+    });
+  });
+})();
+</script>
+</body>
+  </html>
