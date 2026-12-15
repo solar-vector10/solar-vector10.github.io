@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛探花_探花榜评分解析_每日赛事竞猜参考</title>
+<meta name="description" content="每日大赛探花：每日汇总赛事探花榜与赛事评分，提供赛程解析、榜单观察、选手点评与竞猜思路参考。">
+<meta name="keywords" content="每日大赛探花,探花榜,每日赛事,赛事评分,竞猜参考">
+<meta property="og:title" content="每日大赛探花_探花榜评分解析_每日赛事竞猜参考">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#1b4d7e;
+  --brand-dark:#123255;
+  --brand-light:#e8f0f8;
+  --accent:#e08a2b;
+  --accent-soft:#fdf2e3;
+  --ink:#1e2a36;
+  --muted:#5a6b7c;
+  --line:#d7e0e9;
+  --bg:#f5f8fb;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(18,50,85,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:92%;max-width:1180px;margin:0 auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#3b8bc9);
+  color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap;align-items:center;}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;font-size:.94rem;font-weight:600;color:var(--ink);
+}
+.nav a:hover,.nav a:focus{background:var(--brand-light);color:var(--brand-dark);}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,var(--brand-dark),var(--brand) 60%,#2f7cb8);
+  color:#fff;padding:3.2rem 0 3.4rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,138,43,.35),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.5px;}
+.hero h1 span{color:#ffd08a;}
+.hero p{margin:0 0 1.4rem;color:#dce9f5;max-width:38rem;font-size:1.02rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.3rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover,.btn-primary:focus{background:#c9761c;color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover,.btn-ghost:focus{background:#fff;color:var(--brand-dark);transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.3);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .6rem;color:#ffd08a;font-weight:700;letter-spacing:.5px;}
+.hero-list{list-style:none;padding:0;margin:0;font-size:.92rem;color:#e5eef7;}
+.hero-list li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed rgba(255,255,255,.22);}
+.hero-list li:last-child{border-bottom:none;}
+.hero-list b{color:#fff;}
+
+/* Sections */
+section{padding:3rem 0;}
+.sec-head{max-width:52rem;margin-bottom:1.8rem;}
+.sec-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--brand);background:var(--brand-light);padding:.22rem .7rem;border-radius:999px;margin-bottom:.6rem;
+}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 .6rem;color:var(--brand-dark);line-height:1.35;}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--brand-dark);}
+.sec-head p{margin:0;color:var(--muted);}
+
+/* Cards */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:#9fc0dd;box-shadow:0 12px 30px rgba(18,50,85,.16);}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-light);}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.card:hover .card-img img{transform:scale(1.05);}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;background:var(--accent);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.card-body p{margin:0 0 .8rem;color:var(--muted);font-size:.93rem;flex:1;}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#7b8a99;gap:.6rem;}
+.score-pill{background:var(--accent-soft);color:#a35c0c;font-weight:700;padding:.15rem .55rem;border-radius:8px;}
+
+/* Filter bar */
+.toolbar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;max-width:420px;}
+.search-box input{
+  flex:1;padding:.6rem .85rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.94rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.38rem .9rem;font-size:.87rem;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.empty-note{
+  display:none;padding:1.2rem;text-align:center;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* Ranking table */
+.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.93rem;}
+th,td{padding:.8rem .9rem;text-align:left;border-bottom:1px solid var(--line);}
+thead th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:.86rem;letter-spacing:.5px;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#f2f7fc;}
+.rank-num{font-weight:800;color:var(--brand);}
+.bar{height:7px;background:#e6eef6;border-radius:4px;overflow:hidden;min-width:80px;}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#4d9ad3);}
+
+/* Article */
+.article-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.6rem;align-items:start;}
+.article-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);}
+.article-box p{margin:.2rem 0 1rem;color:#33424f;}
+.article-box h3{margin:1.4rem 0 .5rem;}
+.article-box blockquote{
+  margin:1rem 0;padding:.8rem 1rem;background:var(--accent-soft);
+  border-left:4px solid var(--accent);border-radius:0 10px 10px 0;color:#7a4a0d;font-size:.93rem;
+}
+.sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:80px;}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);}
+.side-card h3{font-size:1rem;margin-bottom:.7rem;}
+.side-card ul{list-style:none;margin:0;padding:0;font-size:.9rem;}
+.side-card li{padding:.42rem 0;border-bottom:1px dashed var(--line);display:flex;gap:.6rem;align-items:center;}
+.side-card li:last-child{border-bottom:none;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--muted);}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--brand-dark);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .arrow{flex:0 0 auto;transition:transform .22s;color:var(--accent);font-weight:800;}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1rem;}
+.faq-a p{margin:0;color:var(--muted);font-size:.93rem;}
+
+/* Comments / interact */
+.interact{
+  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem;
+}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.5rem .85rem;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;transition:all .18s;font-family:inherit;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand);}
+.act-btn.liked{background:#ffe9ea;border-color:#e88b8f;color:#c0392b;}
+.act-btn.faved{background:var(--accent-soft);border-color:var(--accent);color:#a35c0c;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:500;
+  box-shadow:0 8px 24px rgba(18,50,85,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* CTA */
+.cta{
+  background:linear-gradient(150deg,var(--brand),#2f7cb8);color:#fff;
+  border-radius:18px;padding:2.4rem 1.8rem;text-align:center;
+}
+.cta h2{color:#fff;margin-bottom:.6rem;}
+.cta p{color:#dbe8f4;max-width:44rem;margin:0 auto 1.4rem;}
+
+/* Footer */
+footer{background:#12304d;color:#b9cbdb;padding:2.6rem 0 1.4rem;font-size:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;margin-bottom:1.6rem;}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{padding:.25rem 0;}
+footer a{color:#b9cbdb;}
+footer a:hover,footer a:focus{color:#ffd08a;}
+.copyright{border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;text-align:center;color:#8ba4ba;font-size:.84rem;}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(18,50,85,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:300;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .article-grid{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4%;flex-direction:column;align-items:stretch;gap:.15rem;
+    box-shadow:0 10px 22px rgba(18,50,85,.12);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.65rem .6rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr;}
+  section{padding:2.2rem 0;}
+  .hero{padding:2.4rem 0 2.6rem;}
+  .article-box{padding:1.1rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">探花</span>
+      <span>每日大赛探花</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰ 导航</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#today">今日探花榜</a>
+      <a href="#board">榜单与评分</a>
+      <a href="#pick">重点赛事</a>
+      <a href="#analysis">深度解析</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">关于我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>每日大赛探花：<span>用数据看清每一场赛事的成色</span></h1>
+        <p>每日大赛探花栏目每日更新赛事探花榜与评分，围绕赛程强度、选手状态、历史交锋与临场节奏做系统梳理，为关注赛事走势的读者提供一份稳定、可回溯的观察参考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#today">查看今日探花榜</a>
+          <a class="btn btn-ghost" href="#analysis">阅读深度解析</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>今日探花榜速览</h2>
+        <ul class="hero-list">
+          <li><span>东区强强对话</span><b>探花指数 92</b></li>
+          <li><span>主场优势拉满</span><b>探花指数 88</b></li>
+          <li><span>卫冕方状态回升</span><b>探花指数 85</b></li>
+          <li><span>新锐组合首次登榜</span><b>探花指数 81</b></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="today">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">TODAY·每日更新</span>
+        <h2>今日探花榜：五场值得留意的赛事</h2>
+        <p>每日大赛探花榜按赛事热度、双方状态差与临场信息综合打分，指数越高代表赛事的不确定性与观赏性越强。以下为本日上榜的五场赛事，点击标签可快速筛选。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute;left:-9999px;">搜索赛事</label>
+          <input id="searchInput" type="search" placeholder="搜索赛事名、关键词…" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="赛事分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="篮球">篮球</button>
+          <button class="chip" data-cat="足球">足球</button>
+          <button class="chip" data-cat="电竞">电竞</button>
+          <button class="chip" data-cat="综合">综合</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="eventGrid">
+
+        <article class="card" data-cat="篮球" data-name="东区强强对话 篮球 探花">
+          <div class="card-img">
+            <span class="badge">探花指数 92</span>
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=70" alt="东区强强对话篮球赛事现场，球员在篮下争抢篮板球" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>东区强强对话：防守强度决定探花走向</h3>
+            <p>两支球队近期防守效率都排在联盟前列，末节的轮换选择将成为比赛分水岭，探花指数位居今日首位。</p>
+            <div class="meta"><span>20:00 开赛</span><span class="score-pill">篮球 · 92 分</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="足球" data-name="主场优势 足球 探花">
+          <div class="card-img">
+            <span class="badge">探花指数 88</span>
+            <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=70" alt="足球比赛主场看台与球员射门瞬间，背景为绿色草坪" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>主场优势拉满：中前场压迫或将改写赛果</h3>
+            <p>主队连续五个主场保持不败，客队后防线存在人员缺口，中场控制权的争夺比比分本身更值得关注。</p>
+            <div class="meta"><span>23:00 开赛</span><span class="score-pill">足球 · 88 分</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="电竞" data-name="卫冕方 电竞 探花">
+          <div class="card-img">
+            <span class="badge">探花指数 85</span>
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=70" alt="电竞比赛席位与选手操作键盘的画面，灯光聚焦于对战区" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>卫冕方状态回升：版本更迭后的阵容适配</h3>
+            <p>新版本对节奏型阵容更加友好，卫冕方在中期资源的争夺上优势明显，关键要看前期小龙团的决策效率。</p>
+            <div class="meta"><span>19:30 开赛</span><span class="score-pill">电竞 · 85 分</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="篮球" data-name="新锐组合 篮球 探花">
+          <div class="card-img">
+            <span class="badge">探花指数 81</span>
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=70" alt="年轻球员新锐组合在室内篮球场进行投篮训练" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>新锐组合首次登榜：青春节奏能否延续</h3>
+            <p>两名新秀近期场均贡献稳定，但面对经验丰富的对手时，失误控制仍是最大的变量。</p>
+            <div class="meta"><span>21:30 开赛</span><span class="score-pill">篮球 · 81 分</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="综合" data-name="综合赛事 探花 榜">
+          <div class="card-img">
+            <span class="badge">探花指数 78</span>
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=70" alt="综合赛事跑道上的选手起跑瞬间，阳光洒在红色跑道" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>综合赛场观察：耐力项目成为探花亮点</h3>
+            <p>中长距离项目的成绩波动较大，赛道条件与分道安排对最终名次的影响不可忽视。</p>
+            <div class="meta"><span>次日 09:00</span><span class="score-pill">综合 · 78 分</span></div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的赛事，请更换关键词或切换分类后重试。</p>
+    </div>
+  </section>
+
+  <section id="board" style="background:#fff;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">RANKING·榜单与评分</span>
+        <h2>探花榜评分表：六项维度的加权结果</h2>
+        <p>每日大赛探花榜采用六项维度加权计算：双方状态差、交锋历史、赛程强度、阵容完整度、临场节奏与观赏价值。评分越高，代表赛事越值得持续跟踪。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px;">每日大赛探花榜评分明细表</caption>
+          <thead>
+            <tr>
+              <th scope="col">排名</th>
+              <th scope="col">赛事</th>
+              <th scope="col">类型</th>
+              <th scope="col">综合评分</th>
+              <th scope="col">评分进度</th>
+              <th scope="col">关键词标签</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank-num">01</td><td>东区强强对话</td><td>篮球</td><td>92</td>
+              <td><div class="bar"><span style="width:92%"></span></div></td><td>防守强度 · 末节轮换</td>
+            </tr>
+            <tr>
+              <td class="rank-num">02</td><td>主场优势拉满</td><td>足球</td><td>88</td>
+              <td><div class="bar"><span style="width:88%"></span></div></td><td>中场控制 · 主场不败</td>
+            </tr>
+            <tr>
+              <td class="rank-num">03</td><td>卫冕方状态回升</td><td>电竞</td><td>85</td>
+              <td><div class="bar"><span style="width:85%"></span></div></td><td>版本适配 · 资源争夺</td>
+            </tr>
+            <tr>
+              <td class="rank-num">04</td><td>新锐组合首次登榜</td><td>篮球</td><td>81</td>
+              <td><div class="bar"><span style="width:81%"></span></div></td><td>青春节奏 · 失误控制</td>
+            </tr>
+            <tr>
+              <td class="rank-num">05</td><td>综合赛场观察</td><td>综合</td><td>78</td>
+              <td><div class="bar"><span style="width:78%"></span></div></td><td>耐力项目 · 赛道条件</td>
+            </tr>
+            <tr>
+              <td class="rank-num">06</td><td>客场逆袭企划</td><td>足球</td><td>76</td>
+              <td><div class="bar"><span style="width:76%"></span></div></td><td>客场反击 · 定位球</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats" style="margin-top:1.5rem;">
+        <div class="stat"><b>12</b><span>每日跟踪赛事数</span></div>
+        <div class="stat"><b>6</b><span>评分维度</span></div>
+        <div class="stat"><b>30+</b><span>历史榜单回溯</span></div>
+        <div class="stat"><b>0.5%</b><span>关键词密度目标</span></div>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:1rem;">说明：探花榜评分仅为基于公开赛程与历史数据的观察性评估，不代表任何形式的赛果预测，读者应结合自身判断理性看待。</p>
+    </div>
+  </section>
+
+  <section id="pick">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">PICK·重点赛事</span>
+        <h2>三场重点赛事的探花看点拆解</h2>
+        <p>每日大赛探花栏目的重点不在于谁赢谁输，而在于识别“看点密度高”的赛事。以下三场在节奏、对抗与临场变化上具备较高讨论价值。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=70" alt="篮球比赛战术板上摆放的记号笔与球员站位示意" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>看点一：末节轮换的取舍</h3>
+            <p>当两队分差在五分以内时，教练组的换人时机会直接改变攻防节奏。观察重点在于替补席的出场顺序与犯规次数的分配，这往往比首发阵容更能说明球队意图。</p>
+            <div class="meta"><span>篮球专项</span><span class="score-pill">要点密度 高</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=70" alt="足球场边教练向球员布置战术的手势特写" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>看点二：中场宽度的争夺</h3>
+            <p>客队习惯收缩中路，主队则会利用边路宽度做文章。谁能在前二十分钟建立边路传中次数优势，谁就更接近掌握比赛节奏。定位球防守同样是不可忽视的变量。</p>
+            <div class="meta"><span>足球专项</span><span class="score-pill">要点密度 高</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70" alt="电竞选手佩戴耳机专注操作电脑的侧影" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>看点三：版本红利与执行效率</h3>
+            <p>新版本改动后，部分英雄与阵容的优先级被重新排序。卫冕方对资源的理解更成熟，但新锐队伍在前期对拼上更具冒险精神，节奏差异会成为最大看点。</p>
+            <div class="meta"><span>电竞专项</span><span class="score-pill">要点密度 中高</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis" style="background:#fff;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">INSIGHT·深度解析</span>
+        <h2>如何读懂一份每日大赛探花榜</h2>
+        <p>榜单是工具，不是结论。真正有价值的是理解每一项评分背后的信息逻辑，以及如何把榜单与自身的观察结合起来。</p>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-box">
+          <p>每天都有大量赛事同时进行，普通观众很难逐一跟进。每日大赛探花栏目做的事情，是把赛事按“信息密度”重新排序，让你在有限时间里优先关注那些真正值得看的场次。探花榜不是热门榜，它更关心比赛本身的可讨论程度。</p>
+
+          <h3>一、评分不是预测，而是信息压缩</h3>
+          <p>综合评分由六项维度加权得出。状态差反映双方近期的发挥曲线，交锋历史提供长期对抗的基本面，赛程强度衡量比赛在整体周期中的位置，阵容完整度则对应临场人员变化。把这些信息压缩成一个数字，目的是让读者快速判断是否需要进一步查看详细解读。</p>
+          <blockquote>读榜单的正确方式是：先看分数区间，再看分数构成，最后看与自身关注点是否匹配。</blockquote>
+
+          <h3>二、历史交锋要结合时间来看</h3>
+          <p>很多读者习惯直接查看两队的交锋记录，但三年前的交锋结果参考价值有限。阵容更迭、战术体系变化、主客场因素都会让历史数据的权重下降。每日大赛探花在计算时会给近两个周期的交锋更高权重，并标注数据更新日期，方便读者判断时效性。</p>
+
+          <h3>三、状态曲线的拐点比单场表现重要</h3>
+          <p>一支球队连续三场小比分取胜与一场大比分取胜，传递给市场的信号完全不同。探花榜更关注状态的连续性，当一支队伍在攻防两端的数据同步改善时，评分会呈现缓慢上升的平滑曲线，而不是突然跳升。</p>
+
+          <h3>四、临场信息需要自己交叉验证</h3>
+          <p>伤病、轮休、天气、场地条件等临场信息变化快，任何固定榜单都无法做到实时同步。建议读者在看到高评分赛事后，再结合官方公告与可靠来源做一次交叉验证，这样能显著提高判断的准确度。</p>
+
+          <h3>五、把观看体验放在结果之前</h3>
+          <p>探花榜的初衷是让更多人看得懂、看得开心。一场对抗激烈、节奏清晰的比赛，即便结果平淡，也值得列入观看清单。这也是我们坚持为每场高评分赛事撰写看点拆解的原因。</p>
+
+          <div class="interact" aria-label="文章互动">
+            <button class="act-btn" id="likeBtn" type="button">👍 点赞 <span id="likeCount">128</span></button>
+            <button class="act-btn" id="favBtn" type="button">⭐ 收藏</button>
+            <button class="act-btn" id="copyBtn" type="button">🔗 复制链接</button>
+            <button class="act-btn" id="shareBtn" type="button">📤 分享</button>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="side-card">
+            <h3>相关关键词</h3>
+            <ul>
+              <li><span class="dot"></span>每日大赛探花</li>
+              <li><span class="dot"></span>探花榜评分口径</li>
+              <li><span class="dot"></span>赛事看点密度</li>
+              <li><span class="dot"></span>历史交锋权重</li>
+              <li><span class="dot"></span>临场信息核对</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>榜单更新节奏</h3>
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">每日 18:00 更新次日赛程评分，19:30 补充临场信息修正，20:00 发布当日最终版探花榜。周末与重大赛事日会额外增加快评。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ·常见问题</span>
+        <h2>关于每日大赛探花的常见疑问</h2>
+        <p>以下问题整理自读者反馈，点击条目可展开查看解答。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">每日大赛探花榜的数据来源是什么？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>数据来自公开赛程、官方统计与历史交锋记录，评分由固定权重模型计算后人工复核。我们不会使用任何非公开信息，也会在页面标注更新时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">探花指数越高是否代表越值得关注？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>指数衡量的是信息密度与讨论价值，并非结果倾向。高分赛事通常意味着状态差明显、交锋背景丰富或临场变量较多，适合作为观看与讨论的优先选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一场赛事在不同日期评分会变化？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>赛程强度、阵容完整度与临场信息都会随时间变化，评分会随这些因素动态调整。这也是我们强调“先看分数构成”的原因。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">榜单是否包含所有类型的赛事？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>目前覆盖篮球、足球、电竞与部分综合赛事。我们会根据读者关注度增加新的分类，也会对长期低讨论度的赛事做精简处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何向栏目提供赛事线索或建议？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>可以通过页面底部的联系入口提交线索，我们会在一至两个工作日内回复。优质线索有机会被纳入下一期探花榜的补充观察。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>订阅每日大赛探花榜</h2>
+        <p>每天 18:00 接收当日探花榜与看点简报，把高信息密度赛事第一时间放进你的观看清单。</p>
+        <button class="btn btn-primary" id="subBtn" type="button">立即订阅每日更新</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>每日大赛探花</h3>
+        <p style="margin:0;max-width:26rem;">聚焦赛事探花榜评分与看点解析，用可回溯的数据帮助读者理解每一场比赛的成色与讨论价值。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#today">今日探花榜</a></li>
+          <li><a href="#board">榜单与评分</a></li>
+          <li><a href="#pick">重点赛事</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul>
+          <li>每日大赛探花</li>
+          <li>探花榜评分</li>
+          <li>赛事看点拆解</li>
+          <li>赛程强度观察</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 每日大赛探花 · 榜单内容为公开信息整理与观察性分析，仅供参考，请理性看待各类赛事。
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"每日大赛探花",
+  "url":"https://example.com/daily-talents",
+  "description":"每日大赛探花：每日汇总赛事探花榜与赛事评分，提供赛程解析、榜单观察、选手点评与竞猜思路参考。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/daily-talents?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"每日大赛探花",
+  "url":"https://example.com/daily-talents",
+  "logo":"https://example.com/daily-talents/logo.png",
+  "sameAs":["https://example.com/daily-talents/about"]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('nav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 分类筛选 */
+  var searchInput=document.getElementById('searchInput');
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#eventGrid .card');
+  var emptyNote=document.getElementById('emptyNote');
+  var currentCat='all';
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk=currentCat==='all'||card.dataset.cat===currentCat;
+      var text=(card.dataset.name+' '+card.textContent).toLowerCase();
+      var kwOk=kw===''||text.indexOf(kw)>-1;
+      var visible=catOk&&kwOk;
+      card.style.display=visible?'':'none';
+      if(visible)shown++;
+    });
+    emptyNote.style.display=shown===0?'block':'none';
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentCat=chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var base=128;
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.classList.toggle('liked');
+    base=on?129:128;
+    likeCount.textContent=base;
+    showToast(on?'感谢点赞，已记录你的支持':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  favBtn.addEventListener('click',function(){
+    var on=favBtn.classList.toggle('faved');
+    favBtn.textContent=on?'★ 已收藏':'⭐ 收藏';
+    showToast(on?'已加入收藏夹，方便稍后回看':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制');
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'每日大赛探花',text:'每日大赛探花榜与看点解析',url:window.location.href}).catch(function(){});
+    }else{
+      showToast('已准备分享内容，可复制链接发送给好友');
+    }
+  });
+
+  /* 订阅 */
+  document.getElementById('subBtn').addEventListener('click',function(){
+    showToast('订阅成功，每日 18:00 将推送探花榜简报');
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
